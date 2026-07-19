@@ -20,7 +20,7 @@ function App() {
   } = useAssistantController();
 
   return (
-    <div className="flex h-screen w-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--accent)] selection:text-white overflow-hidden">
+    <div className="flex h-screen w-screen bg-(--background) text-(--foreground) selection:bg-(--accent) selection:text-white overflow-hidden">
       <Sidebar namespace={namespace} />
 
       <div className="flex-1 flex flex-col h-full relative min-w-0">
