@@ -2,12 +2,14 @@
 
 ContextAI Assistant is a modern, responsive web application that provides a smart chat interface to interact with AI models using the Groq API. It uses Hugging Face for document embeddings and Pinecone for vector storage, and now supports uploading PDFs directly into the knowledge base. The app features an optimized user interface built for a seamless chatting experience, complete with intelligent scrolling, dynamic layout management, and an organized component architecture.
 
-**AI Concepts Covered**: 
-• Retrieval-Augmented Generation (RAG)
-• Vector Embeddings
-• Semantic Search
-• LLM Inference
-
+## AI Concepts Covered
+- Retrieval-Augmented Generation (RAG)
+- Vector Embeddings (HuggingFace all-MiniLM-L6-v2)
+- Semantic Search with Cosine Similarity
+- LLM Inference (Groq — llama-3.1-8b-instant)
+- In-memory Vector Store (no external DB needed)
+- Pre-computed Embeddings at startup
+  
 Live Site : [LIVE](https://context-ai-assistant.vercel.app/)
 
 ## Project Structure
@@ -101,8 +103,7 @@ Vite will launch the development server, usually available at `http://localhost:
 ## Key Features & AI Concepts Used
 
 - **Retrieval-Augmented Generation (RAG)**: The assistant uses a RAG architecture to answer questions accurately by fetching relevant context from its knowledge base before generating a response with the LLM.
-- **Vector Embeddings & Semantic Search**: Utilizes the Hugging Face Inference API (Sentence Transformers) to convert documents and user queries into vector embeddings. This allows the system to find the most contextually relevant document chunks via Pinecone similarity search.
-- **PDF Upload & Indexing**: Upload PDFs from the UI, extract readable text, chunk it, embed it, and store it in Pinecone namespaces for later retrieval.
+- **Vector Embeddings & Semantic Search**: Utilizes the Hugging Face Inference API (Sentence Transformers) to convert documents and user queries into vector embeddings. This allows the system to find the most contextually relevant documents via similarity scoring.
 - **High-Speed AI Inference**: Leverages the Groq API and the `llama-3.1-8b-instant` model to provide extremely fast, context-aware chat completions based on the retrieved documents.
 - **Optimized Frontend Architecture**: Modularized React components to eliminate prop drilling and provide a highly maintainable code structure.
 - **Intelligent Chat Interface**: Features auto-scrolling to keep the latest messages in view, as well as automatic input focusing after receiving an AI response for a seamless user experience.
