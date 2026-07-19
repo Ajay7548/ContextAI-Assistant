@@ -1,6 +1,6 @@
 # ContextAI Assistant
 
-ContextAI Assistant is a modern, responsive web application that provides a smart chat interface to interact with AI models using the Groq API. It also utilizes Hugging Face for document embeddings and sentence similarity. The app features an optimized user interface built for a seamless chatting experience, complete with intelligent scrolling, dynamic layout management, and an organized component architecture.
+ContextAI Assistant is a modern, responsive web application that provides a smart chat interface to interact with AI models using the Groq API. It uses Hugging Face for document embeddings and Pinecone for vector storage, and now supports uploading PDFs directly into the knowledge base. The app features an optimized user interface built for a seamless chatting experience, complete with intelligent scrolling, dynamic layout management, and an organized component architecture.
 
 **AI Concepts Covered**: 
 • Retrieval-Augmented Generation (RAG)
@@ -30,13 +30,15 @@ This project adopts a decoupled client-server architecture:
 - Node.js & Express.js
 - Groq API (for fast LLM inference)
 - Hugging Face Inference API (for sentence embeddings)
+- Pinecone (for persistent vector search)
+- Multer + pdf-parse (for PDF upload and parsing)
 - Axios, Cors & Dotenv
 
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) (v18 or higher recommended)
 - npm or yarn
-- Valid API keys for [Groq](https://console.groq.com/) and [Hugging Face](https://huggingface.co/settings/tokens)
+- Valid API keys for [Groq](https://console.groq.com/), [Hugging Face](https://huggingface.co/settings/tokens), and [Pinecone](https://app.pinecone.io/)
 
 ## Setup & Installation
 
@@ -65,9 +67,16 @@ In the `backend/` directory, locate or create a `.env` file and configure your A
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 HF_API_KEY=your_hugging_face_api_key_here
+PINECONE_API_KEY=your_pinecone_api_key_here
+PINECONE_INDEX_HOST=your_index_host_here
+PINECONE_NAMESPACE=default
 PORT=5000
 ```
 *(Make sure not to commit your actual `.env` file to version control.)*
+
+Important:
+- The Pinecone index should use dimension `384` to match the `sentence-transformers/all-MiniLM-L6-v2` embedding model used by the backend.
+- `PINECONE_INDEX_HOST` should be the index host shown in the Pinecone console, not just the index name.
 
 ## Running the Application
 
@@ -92,7 +101,8 @@ Vite will launch the development server, usually available at `http://localhost:
 ## Key Features & AI Concepts Used
 
 - **Retrieval-Augmented Generation (RAG)**: The assistant uses a RAG architecture to answer questions accurately by fetching relevant context from its knowledge base before generating a response with the LLM.
-- **Vector Embeddings & Semantic Search**: Utilizes the Hugging Face Inference API (Sentence Transformers) to convert documents and user queries into vector embeddings. This allows the system to find the most contextually relevant documents via similarity scoring.
+- **Vector Embeddings & Semantic Search**: Utilizes the Hugging Face Inference API (Sentence Transformers) to convert documents and user queries into vector embeddings. This allows the system to find the most contextually relevant document chunks via Pinecone similarity search.
+- **PDF Upload & Indexing**: Upload PDFs from the UI, extract readable text, chunk it, embed it, and store it in Pinecone namespaces for later retrieval.
 - **High-Speed AI Inference**: Leverages the Groq API and the `llama-3.1-8b-instant` model to provide extremely fast, context-aware chat completions based on the retrieved documents.
 - **Optimized Frontend Architecture**: Modularized React components to eliminate prop drilling and provide a highly maintainable code structure.
 - **Intelligent Chat Interface**: Features auto-scrolling to keep the latest messages in view, as well as automatic input focusing after receiving an AI response for a seamless user experience.
