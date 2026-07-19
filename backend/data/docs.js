@@ -1,5 +1,5 @@
 export const docs = [
-  "Refund allowed within 7 days of purchase",
+  "Refund or Reimbursement allowed within 7 days of purchase",
   "Delivery takes 3-5 business days",
   "No return on electronic items once used",
   "Customer support available 24/7 via chat",

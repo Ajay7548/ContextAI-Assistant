@@ -3,19 +3,15 @@ import { getAIResponse } from "../services/ai.service.js";
 
 export const chatController = async (req, res, next) => {
   try {
-    const { question } = req.body;
-
-    if (!question) {
-      return res.status(400).json({ message: "Question required" });
-    }
+    const { question, namespace } = req.body;
 
     // 1. Get context (RAG)
-    const context = await findRelevantDocsVector(question);
+    const context = await findRelevantDocsVector(question, { namespace });
 
     // 2. AI response
     const answer = await getAIResponse(context, question);
 
-    return res.status(200).json({ answer });
+    return res.status(200).json({ answer, contextFound: Boolean(context) });
 
   } catch (error) {
     next(error);

@@ -12,10 +12,13 @@
   "description": "",
   "dependencies": {
     "@google/genai": "^1.48.0",
+    "@pinecone-database/pinecone": "^7.1.0",
     "axios": "^1.14.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.1",
     "express": "^5.2.1",
-    "openai": "^6.33.0"
+    "multer": "^2.1.1",
+    "openai": "^6.33.0",
+    "pdf-parse": "^2.4.5"
   }
 }

@@ -11,9 +11,10 @@ export async function getAIResponse(context, question) {
         messages: [
           {
             role: "system",
-            content: `You are a helpful refund policy assistant.
+            content: `You are a helpful document assistant.
 Answer ONLY from the context provided.
 If the answer is not in the context, say "I don't have information about that."
+If the context includes source labels, use them when helpful.
 Keep answers concise and clear.`,
           },
           {

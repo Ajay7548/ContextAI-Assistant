@@ -2,10 +2,11 @@ import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import chatRouter from './routes/chat.route.js'
-import { initVectors } from "./services/vector.service.js";
+import documentRouter from './routes/document.route.js'
+import { validateEnvironment } from './config/env.js'
 
 dotenv.config()
-await initVectors();
+validateEnvironment()
 const app = express()
 const PORT = process.env.PORT || 4000
 
@@ -19,6 +20,20 @@ app.get('/',(req,res)=>{
 })
 
 app.use('/chat',chatRouter)
+app.use('/documents',documentRouter)
+
+app.use((error, req, res, next) => {
+    console.error(error)
+
+    if (res.headersSent) {
+        return next(error)
+    }
+
+    return res.status(500).json({
+        message: error.message || 'Internal server error',
+    })
+})
+
 app.listen(PORT,()=>{
     console.log(`Server is running at http://localhost:${PORT}`)
 })
